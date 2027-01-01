@@ -35,12 +35,12 @@ M.on_attach = function(event)
   keymap("n", "<leader>nd", vim.diagnostic.goto_next, opts)
 
   -- fzf-lua keymaps
-	keymap("n", "<leader>fd", "<cmd>fzflua lsp_finder<cr>", opts) -- lsp finder (definition + references)
-	keymap("n", "<leader>fr", "<cmd>fzflua lsp_references<cr>", opts) -- show all references to the symbol under the cursor
-	keymap("n", "<leader>ft", "<cmd>fzflua lsp_typedefs<cr>", opts) -- jump to the type definition of the symbol under the cursor
-	keymap("n", "<leader>fs", "<cmd>fzflua lsp_document_symbols<cr>", opts) -- list all symbols (functions, classes, etc.) in the current file
-	keymap("n", "<leader>fw", "<cmd>fzflua lsp_workspace_symbols<cr>", opts) -- search for any symbol across the entire project/workspace
-	keymap("n", "<leader>fi", "<cmd>fzflua lsp_implementations<cr>", opts) -- go to implementation
+	keymap("n", "<leader>fd", "<cmd>Fzflua lsp_finder<cr>", opts) -- lsp finder (definition + references)
+	keymap("n", "<leader>fr", "<cmd>Fzflua lsp_references<cr>", opts) -- show all references to the symbol under the cursor
+	keymap("n", "<leader>ft", "<cmd>Fzflua lsp_typedefs<cr>", opts) -- jump to the type definition of the symbol under the cursor
+	keymap("n", "<leader>fs", "<cmd>Fzflua lsp_document_symbols<cr>", opts) -- list all symbols (functions, classes, etc.) in the current file
+	keymap("n", "<leader>fw", "<cmd>Fzflua lsp_workspace_symbols<cr>", opts) -- search for any symbol across the entire project/workspace
+	keymap("n", "<leader>fi", "<cmd>Fzflua lsp_implementations<cr>", opts) -- go to implementation
 
 	-- order imports (if supported by the client lsp)
 	if client:supports_method("textdocument/codeaction", bufnr) then

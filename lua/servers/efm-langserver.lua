@@ -15,6 +15,11 @@ return function()
 	--	local flake8 = require("efmls-configs.linters.flake8") -- python linter
 	--	local black = require("efmls-configs.formatters.black") -- python formatter
 	local golangci_lint = require("efmls-configs.linters.golangci_lint") -- go linter
+	golangci_lint.rootMarkers = { "go.mod" }
+	golangci_lint.lintCommand =
+		'golangci-lint run --color never --output.tab.path=stdout --path-mode=abs "$(dirname "${INPUT}")"'
+	golangci_lint.lintFormats = { "%f:%l:%c %m" }
+
 	local gofumpt = require("efmls-configs.formatters.gofumpt") -- go formatter
 	local prettier = require("efmls-configs.formatters.prettier") -- ts/js/solidity/json/docker/html/css/react/svelte/vue formatter
 	local eslint_d = require("efmls-configs.linters.eslint_d") -- ts/js/solidity/json/react/svelte/vue linter
@@ -27,6 +32,9 @@ return function()
 	--	local solhint = require("efmls-configs.linters.solhint") -- solidity linter
 	local sqlfluff_linter = require("efmls-configs.linters.sqlfluff")
 	local sqlfluff_formatter = require("efmls-configs.formatters.sqlfluff")
+	sqlfluff_linter.lintCommand = sqlfluff_linter.lintCommand:gsub(" %-%-dialect ansi", "")
+	sqlfluff_formatter.formatCommand = 'sqlfluff format --nocolor --disable-progress-bar --stdin-filename "${INPUT}" -'
+	sqlfluff_formatter.formatStdin = true
 
 	local templ_format = {
 		formatCommand = "templ fmt -", -- Runs 'templ fmt' command via stdin/stdout
